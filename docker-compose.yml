@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: student-management-app
+    ports:
+      - "3000:5000"
+    environment:
+      - PORT=5000
+      - MONGO_URI=mongodb+srv://vinodkv1390_db_user:39ZpUrOgvu8khueu@cluster1.hgehv3l.mongodb.net/?appName=Cluster1
+      - JWT_SECRET=supersecretjwtkeyforstudentmanagement123!
+      - NODE_ENV=production
+    restart: always
